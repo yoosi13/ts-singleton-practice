@@ -28,14 +28,7 @@ npx tsx src/main.ts
 
 ## 4. Singleton 동작 원리 및 공유 근거 설명
 
-유일한 인스턴스는 `Singleton` 클래스 내부의 정적(`static`) 필드인 `Singleton.instance`에 보관합니다. `getInstance()` 메서드가 처음 호출될 때만 `instance`가 `null`인지 확인하여 `new Singleton()`으로 객체를 한 번 생성하고, 이후 다시 요청이 들어오면 `null`이 아니므로 새 객체를 만들지 않고 기존에 저장된 `Singleton.instance`를 그대로 반환합니다. 또한 생성자를 `private`으로 제한하여 클래스 외부에서 `new` 키워드로 임의의 인스턴스를 생성하는 것을 막았습니다. 실행 결과에서 두 변수 `first`와 `second`의 참조 비교(`first === second`)가 `true`로 출력되고, `first`를 통해 변경한 `count`와 `configMode` 값이 `second`에서도 동일하게 조회되는 것을 통해 두 변수가 하나의 인스턴스를 공유함을 확인할 수 있습니다.
-
-```
-
----
-
-### 작성 팁
-* **버전 표기**: 본인의 터미널에서 `node -v`, `npx tsc -v`를 실행해 나온 실제 숫자(예: `v22.14.0`, `Version 5.8.2`)를 적어주세요.
-* **설명 문장**: 4번 항목은 현재 4문장으로 구성되어 있어 "3~5문장" 조건에 딱 맞습니다. 본인 말투에 맞게 조사나 어휘만 살짝 다듬어 올리시면 더 자연스럽습니다.
+```text
+이 코드의 유일한 인스턴스는 `Singleton` 클래스 내부의 `static`으로 선언된 `Singleton.instance`에 보관되어 있습니다. `getInstance()` 메서드가 처음 호출될 때 `instance`가 `null`인지 확인하여 `new Singleton()`으로 초기 객체가 생성되며, 이후 들어오는 요청들은 `instance`가 `null`이 아니므로 새 객체를 생성하지 않고 기존의 `Singleton.instance`를 그대로 반환하여 하나의 객체를 유지합니다. 실행 결과를 보면 두 변수 `first`와 `second`의 참조 비교(`first === second`)가 `true`로 출력되는 것을 볼 수 있으며, first를 통해 변경한 값들이 second에서도 동일하게 조회되는 것을 보아 두 변수가 하나의 인스턴스를 공유하고 있음을 알 수 있습니다.
 
 ```
