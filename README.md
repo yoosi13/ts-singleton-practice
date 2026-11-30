@@ -28,7 +28,4 @@ npx tsx src/main.ts
 
 ## 4. Singleton 동작 원리 및 공유 근거 설명
 
-```text
 이 코드의 유일한 인스턴스는 `Singleton` 클래스 내부의 `static`으로 선언된 `Singleton.instance`에 보관되어 있습니다. `getInstance()` 메서드가 처음 호출될 때 `instance`가 `null`인지 확인하여 `new Singleton()`으로 초기 객체가 생성되며, 이후 들어오는 요청들은 `instance`가 `null`이 아니므로 새 객체를 생성하지 않고 기존의 `Singleton.instance`를 그대로 반환하여 하나의 객체를 유지합니다. 실행 결과를 보면 두 변수 `first`와 `second`의 참조 비교(`first === second`)가 `true`로 출력되는 것을 볼 수 있으며, first를 통해 변경한 값들이 second에서도 동일하게 조회되는 것을 보아 두 변수가 하나의 인스턴스를 공유하고 있음을 알 수 있습니다.
-
-```
